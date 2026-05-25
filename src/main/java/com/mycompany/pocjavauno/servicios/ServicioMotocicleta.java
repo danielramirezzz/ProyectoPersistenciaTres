@@ -90,6 +90,10 @@ public class ServicioMotocicleta {
     }
 
     public static boolean grabarMotocicleta(Motocicleta moto) {
+        
+        if (moto.getCilindraje() < 0 || moto.getPrecio() < 0){
+            return false;
+        }
 
         try {
 
@@ -188,6 +192,11 @@ public class ServicioMotocicleta {
     }
 
     public static boolean actualizarMoto(String placaAct, String referenciaAct, String colorAct, int cilindrajeAct, double precioAct, boolean impuestoAct, String nitAct) {
+         if (cilindrajeAct < 0 || precioAct < 0){
+            return false;
+        }
+        
+        
         try {
 
             MongoDatabase db = DatabaseConnection.getDatabase();

@@ -69,6 +69,9 @@ public class ServicioConcesionario {
     }
 
     public static boolean grabarConcesionario(Concesionario conce) {
+        if (conce.getEmpleados() < 0) {
+            return false;
+        }
         try {
 
             MongoDatabase db = DatabaseConnection.getDatabase();
@@ -129,6 +132,9 @@ public class ServicioConcesionario {
     }
 
     public static boolean actualizarConcesionario(String nitAct, String razonSocialAct, boolean propioAct, int empleadosAct) {
+        if (empleadosAct < 0) {
+            return false;
+        }
         try {
 
             MongoDatabase db = DatabaseConnection.getDatabase();
